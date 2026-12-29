@@ -9,7 +9,19 @@
 
 Планируем показать путь от неоднозначного требования до автоматической проверки и разбора её падения. Для демонстрации предусмотрены вымышленная CRM, синтетические звонки и отдельный учебный HTTP API на Rust.
 
-**Статус: проектирование.** На GitHub доступна проектная документация. Сайт, API и автотесты ещё не реализованы; сайт на GitHub Pages не опубликован. Команд запуска и результатов прогонов пока нет.
+**Статус:** готова статическая основа сайта на Astro с первым экраном на русском и английском. Кейс на сайте, учебный API и автотесты пока в плане. Сайт не опубликован.
+
+### Локальная сборка
+
+Из корня проекта, с Node.js 24 LTS и npm (проверено на Node.js 24.24.0 и npm 11.21.3):
+
+```sh
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4321
+```
+
+Astro собирает `src/pages/ru/index.astro` и `src/pages/en/index.astro` в `dist/ru/index.html` и `dist/en/index.html`. Откройте [русскую версию](http://127.0.0.1:4321/ru/) и [английскую версию](http://127.0.0.1:4321/en/) и проверьте переход между ними. В Windows PowerShell вместо `npm` можно использовать `npm.cmd`.
 
 | Что посмотреть | Документ |
 |---|---|
@@ -23,8 +35,20 @@
 <a id="en"></a>
 ## English
 
-A bilingual QA automation portfolio in the design phase. The main case starts with a question: **a call has tags in speech analytics but none in the CRM. Is that enough to report a bug?**
+A bilingual QA automation portfolio. The main case starts with a question: **a call has tags in speech analytics but none in the CRM. Is that enough to report a bug?**
 
 The planned walkthrough covers requirements, risk-based test design, a Playwright check and failure analysis. It will use synthetic data and a fictional CRM. The proposed stack is Astro, TypeScript, Playwright and a Rust API built with Axum. GitHub Actions will run the checks; GitHub Pages will serve the static site and selected evidence from completed runs.
 
-The design documents are available on GitHub. The site, API and automated tests are still planned, and the site is not deployed to GitHub Pages. There are no run commands or test results yet. The [case brief](docs/product/CASE.md) is in Russian.
+**Status:** the static Astro foundation has a first screen in Russian and English. The site case study, demo API, and automated tests are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
+
+### Local build
+
+From the project root with Node.js 24 LTS and npm (verified with Node.js 24.24.0 and npm 11.21.3):
+
+```sh
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4321
+```
+
+Astro builds `src/pages/ru/index.astro` and `src/pages/en/index.astro` into `dist/ru/index.html` and `dist/en/index.html`. Open the [Russian page](http://127.0.0.1:4321/ru/) and the [English page](http://127.0.0.1:4321/en/) and check the links between them. In Windows PowerShell, you can use `npm.cmd` in place of `npm`.

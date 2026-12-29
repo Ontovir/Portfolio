@@ -1,0 +1,131 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  locale: "ru" | "en";
+}
+
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const alternate = locale === "ru" ? "en" : "ru";
+const languages = [
+  { code: "ru", label: "Русский" },
+  { code: "en", label: "English" },
+] as const;
+const labels = {
+  ru: {
+    brand: "Портфолио QA",
+    skip: "К основному содержанию",
+    languages: "Язык сайта",
+  },
+  en: {
+    brand: "QA Portfolio",
+    skip: "Skip to main content",
+    languages: "Site language",
+  },
+}[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QA Automation Engineer · {labels.brand}</title>
+    <link rel="alternate" hreflang={alternate} href={`${base}${alternate}/`} />
+    <link rel="icon" href={`${base}watermelon.ico`} sizes="16x16 32x32" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{labels.skip}</a>
+    <header class="site-header">
+      <div class="frame header-row">
+        <a class="brand" href={`${base}${locale}/`} aria-label={labels.brand}>
+          <img src={`${base}watermelon.svg`} width="44" height="44" alt="" />
+          <span class="brand-name">{labels.brand}</span>
+        </a>
+        <nav class="languages" aria-label={labels.languages}>
+          {languages.map(({ code, label }) =>
+            code === locale ? (
+              <span lang={code} aria-current="page">{label}</span>
+            ) : (
+              <a href={`${base}${code}/`} hreflang={code} lang={code}>{label}</a>
+            )
+          )}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset: .625rem auto auto var(--gutter);
+    z-index: 1;
+    padding: .5rem .75rem;
+    background: var(--paper);
+    transform: translateY(-160%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .site-header {
+    border-block-end: 1px solid var(--line);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    min-height: 4.25rem;
+    padding-block: .5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--ink);
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    font-size: .9375rem;
+  }
+
+  .languages a, .languages span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: .625rem;
+    border-radius: .375rem;
+  }
+
+  .languages [aria-current="page"] {
+    background: var(--mist);
+    color: var(--jade-dark);
+    font-weight: 600;
+  }
+
+  @media (min-width: 40rem) {
+    .brand-name {
+      display: inline;
+    }
+  }
+</style>

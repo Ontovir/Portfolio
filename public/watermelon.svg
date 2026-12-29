@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Квадратный арбуз в три четверти</title>
+  <desc id="desc">Зелёный куб со скруглёнными углами, тёплым светом слева, фиолетовой тенью справа и ступенчатым хвостиком. В глубоком вырезе видна косточка в форме капли остриём вниз, с небольшим бликом.</desc>
+  <defs>
+    <clipPath id="rounded-body">
+      <path d="M38 81Q38 68 49.36 61.69L98.64 34.31Q110 28 122.45 31.76L203.55 56.24Q216 60 216 73V163Q216 176 204.64 182.31L155.36 209.69Q144 216 131.55 212.24L112 206.34V179.25L72 194.26 50.45 187.76Q38 184 38 171Z"/>
+    </clipPath>
+    <path id="top-shape" d="M38 68 110 28 216 60 144 100 112 90.34 126 58 72 78.26Z"/>
+    <path id="front-shape" d="M38 68 72 78.26V194.26L38 184Z M112 90.34 144 100V216L112 206.34Z"/>
+    <path id="side-shape" d="M144 100 216 60V176L144 216Z"/>
+    <clipPath id="top">
+      <use href="#top-shape"/>
+    </clipPath>
+    <clipPath id="front">
+      <use href="#front-shape"/>
+    </clipPath>
+    <clipPath id="side">
+      <use href="#side-shape"/>
+    </clipPath>
+    <linearGradient id="lighting" gradientUnits="userSpaceOnUse" x1="38" y1="68" x2="216" y2="143">
+      <stop stop-color="#F0CE67" stop-opacity=".41"/>
+      <stop offset=".29" stop-color="#C4C46F" stop-opacity=".15"/>
+      <stop offset=".51" stop-color="#769C91" stop-opacity=".05"/>
+      <stop offset=".73" stop-color="#425C8C" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#744A90" stop-opacity=".57"/>
+    </linearGradient>
+    <linearGradient id="rind" gradientUnits="userSpaceOnUse" x1="73" y1="98" x2="119" y2="152">
+      <stop stop-color="#EEE5AD"/>
+      <stop offset="1" stop-color="#B7C19E"/>
+    </linearGradient>
+    <linearGradient id="flesh" gradientUnits="userSpaceOnUse" x1="75" y1="80" x2="119" y2="179">
+      <stop stop-color="#DF6C45"/>
+      <stop offset=".47" stop-color="#C14A3B"/>
+      <stop offset="1" stop-color="#A33943"/>
+    </linearGradient>
+    <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="129" y1="20" x2="157" y2="58">
+      <stop stop-color="#67904F"/>
+      <stop offset=".55" stop-color="#41694F"/>
+      <stop offset="1" stop-color="#39565E"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#rounded-body)">
+    <rect width="256" height="256" fill="#245E48"/>
+    <g clip-path="url(#top)">
+      <use href="#top-shape" fill="#72AA7D"/>
+      <g transform="matrix(1 .30189 1 -.55556 38 68)">
+        <path fill="#4C9069" d="M14 0H29V12H32V25H26V43H32V53H37V72H18V61H13V48H16V33H10V19H14Z M49 0H65V13H69V25H62V35H57V46H63V55H72V72H57V60H51V48H44V29H49Z M86 0H101V14H96V31H91V45H99V59H103V72H89V61H82V51H77V34H82V18H86Z"/>
+        <path fill="#8DBC88" d="M3 45H11V57H15V66H3Z M33 7H44V19H48V27H39V37H32V25H35V18H33Z M74 50H81V60H86V69H74Z"/>
+        <path fill="#64A376" d="M29 61H43V65H54V72H29Z M67 6H80V17H76V28H67V22H71V16H67Z M94 38H103V48H94Z"/>
+        <path fill="#9BC58F" d="M5 56H10V62H5Z M33 12H38V18H33Z"/>
+      </g>
+    </g>
+
+    <g clip-path="url(#front)">
+      <use href="#front-shape" fill="#488E69"/>
+      <g transform="matrix(1 .30189 0 1 38 68)">
+        <path fill="#286F52" d="M14 0H29V15H24V29H28V45H33V64H37V75H32V95H26V116H14V95H18V75H20V63H15V50H11V32H14Z M49 0H65V12H62V31H58V48H64V58H70V73H65V93H69V106H73V116H54V103H49V91H52V71H48V57H44V39H49Z M86 0H101V13H99V28H95V45H101V59H104V80H98V94H93V116H81V95H85V78H89V65H85V53H80V37H84V22H86Z"/>
+        <path fill="#65A77A" d="M4 60H10V67H15V81H10V90H4Z M32 37H42V51H38V59H34V50H32Z M70 27H77V39H73V49H69V39H70Z M73 78H81V91H78V99H72V89H73Z"/>
+        <path fill="#7EB789" d="M4 61H8V71H4Z M34 39H39V47H34Z"/>
+        <path fill="#3C8562" d="M0 99H9V105H17V116H0Z M33 100H40V90H46V104H53V116H33Z M70 105H80V99H86V116H70Z"/>
+        <path fill="#3B825F" d="M21 71H26V80H23V93H19V80H21Z M54 14H59V27H55V38H51V28H54Z"/>
+      </g>
+    </g>
+
+    <g clip-path="url(#side)">
+      <use href="#side-shape" fill="#286C53"/>
+      <g transform="matrix(1 -.55556 0 1 144 100)">
+        <path fill="#17594A" d="M8 0H20V12H23V23H17V42H20V55H25V66H21V81H17V95H23V107H26V116H11V96H7V71H10V57H7V46H4V31H8Z M38 0H51V11H54V24H49V38H46V49H51V59H56V69H50V83H47V97H53V107H56V116H42V93H37V77H41V58H37V44H34V27H38Z M65 0H72V116H62V91H65V69H61V43H64V26H61V15H65Z"/>
+        <path fill="#398263" d="M25 10H35V20H31V34H25V26H23V18H25Z M55 42H63V54H60V64H54V55H52V49H55Z M27 75H34V84H30V96H25V85H27Z"/>
+        <path fill="#23634D" d="M0 94H10V104H16V116H0Z M25 99H34V92H42V116H25Z M55 99H62V107H72V116H55Z"/>
+      </g>
+    </g>
+    <rect width="256" height="256" fill="url(#lighting)"/>
+  </g>
+
+  <path fill="url(#rind)" d="M72 78.26 126 58 112 90.34V179.25L72 194.26Z"/>
+  <path fill="url(#flesh)" d="M75.3 80.15 121.8 62.7 108.8 90.4V176.5L75.3 189.05Z"/>
+  <path fill="#EE8151" opacity=".43" d="M75.3 80.15 121.8 62.7 119.7 67.2 79.1 82.45V187.62L75.3 189.05Z"/>
+  <path fill="#783245" opacity=".56" d="M121.8 62.7 108.8 90.4V176.5L103.8 178.38V88.85L116.8 64.58Z"/>
+  <path fill="#30242A" d="M91.7 137.8C90.65 135.7 86.45 130.05 86.45 125.35c0-3.45 2.15-5.75 5.25-5.75s5.25 2.3 5.25 5.75c0 4.7-4.2 10.35-5.25 12.45Z"/>
+  <path fill="none" stroke="#B98B77" stroke-opacity=".8" stroke-linecap="round" stroke-width=".95" d="M88.6 125.5q.05-2.75 2.35-3.65"/>
+
+  <path clip-path="url(#top)" fill="#3F695F" opacity=".52" d="M128 55H133V52H147V55H156V59H149V62H136V64H128Z"/>
+  <path fill="url(#stem)" d="M127 59V53H130V44H132V34H135V26H140V20H146V16H153V13H166V15H170V24H166V27H155V29H151V33H147V39H145V48H143V55H140V60H130V59Z"/>
+  <path fill="#82A45E" d="M127 58V53H130V44H132V34H135V26H140V20H146V16H153V13H166V19H155V21H149V25H144V30H140V39H138V48H135V55H132V58Z"/>
+  <path fill="#9CB875" d="M135 26H140V20H146V16H153V13H161V16H154V19H147V23H142V27H138V32H135Z"/>
+  <path fill="#AABB7B" d="M165 13H168V15H171V22H169V25H166V27H163V23H162V18H164V15H165Z"/>
+  <path fill="#6D8D66" d="M169 20H171V22H169V25H166V27H163V23H166V21H169Z"/>
+</svg>
