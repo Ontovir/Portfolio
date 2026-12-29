@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+import { languages } from "../i18n/portfolio";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QA Automation Engineer · Portfolio</title>
+    <link rel="icon" href={`${base}watermelon.ico`} sizes="16x16 32x32" />
+  </head>
+  <body>
+    <main class="frame language-choice">
+      <h1>QA Automation Engineer</h1>
+      <p id="language-label"><span lang="ru">Язык сайта</span> · Site language</p>
+      <nav aria-labelledby="language-label">
+        {languages.map(({ code, label }) => (
+          <a href={`${base}${code}/`} hreflang={code} lang={code}>{label}</a>
+        ))}
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style>
+  .language-choice {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.25vw, 3.625rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 1rem 0 .5rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  nav a {
+    padding: .5rem .75rem;
+  }
+</style>

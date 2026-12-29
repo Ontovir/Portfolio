@@ -1,29 +1,23 @@
 ---
 import "../styles/global.css";
+import { languages, portfolio, type Locale } from "../i18n/portfolio";
 
 interface Props {
-  locale: "ru" | "en";
+  locale: Locale;
+  page?: "home" | "case";
 }
 
-const { locale } = Astro.props;
+const { locale, page = "home" } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const labels = portfolio[locale];
+const isCase = page === "case";
+const home = `${base}${locale}/`;
+const caseUrl = `${home}case/`;
 const alternate = locale === "ru" ? "en" : "ru";
-const languages = [
-  { code: "ru", label: "Русский" },
-  { code: "en", label: "English" },
-] as const;
-const labels = {
-  ru: {
-    brand: "Портфолио QA",
-    skip: "К основному содержанию",
-    languages: "Язык сайта",
-  },
-  en: {
-    brand: "QA Portfolio",
-    skip: "Skip to main content",
-    languages: "Site language",
-  },
-}[locale];
+const alternateUrl = `${base}${alternate}/${isCase ? "case/" : ""}`;
+const section = isCase ? "analysis" : "experience";
+const title = isCase ? labels.case.title : "QA Automation Engineer";
+const description = isCase ? labels.case.intro : labels.hero.experience;
 ---
 
 <!doctype html>
@@ -31,24 +25,32 @@ const labels = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>QA Automation Engineer · {labels.brand}</title>
-    <link rel="alternate" hreflang={alternate} href={`${base}${alternate}/`} />
+    <title>{title} · {labels.brand}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang={alternate} href={alternateUrl} />
     <link rel="icon" href={`${base}watermelon.ico`} sizes="16x16 32x32" />
   </head>
   <body>
     <a class="skip-link" href="#main">{labels.skip}</a>
     <header class="site-header">
       <div class="frame header-row">
-        <a class="brand" href={`${base}${locale}/`} aria-label={labels.brand}>
+        <a class="brand" href={home} aria-label={labels.home}>
           <img src={`${base}watermelon.svg`} width="44" height="44" alt="" />
           <span class="brand-name">{labels.brand}</span>
         </a>
+        <nav class="header-nav" aria-label={labels.sections}>
+          <a href={caseUrl} aria-current={isCase ? "page" : undefined}>{labels.caseLink}</a>
+          <a href={isCase ? `${home}#experience` : "#experience"}>{labels.experienceLink}</a>
+        </nav>
         <nav class="languages" aria-label={labels.languages}>
           {languages.map(({ code, label }) =>
             code === locale ? (
               <span lang={code} aria-current="page">{label}</span>
             ) : (
-              <a href={`${base}${code}/`} hreflang={code} lang={code}>{label}</a>
+              <>
+                <a class="language-page" href={alternateUrl} hreflang={code} lang={code}>{label}</a>
+                <a class="language-section" href={`${alternateUrl}#${section}`} hreflang={code} lang={code}>{label}</a>
+              </>
             )
           )}
         </nav>
@@ -98,18 +100,22 @@ const labels = {
     text-decoration: none;
   }
 
-  .brand-name {
+  .brand-name, .header-nav {
     display: none;
   }
 
-  .languages {
-    display: flex;
+  .languages, .header-nav {
+    align-items: center;
     flex-wrap: wrap;
     gap: .25rem;
     font-size: .9375rem;
   }
 
-  .languages a, .languages span {
+  .languages {
+    display: flex;
+  }
+
+  .languages a, .languages span, .header-nav a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -117,15 +123,32 @@ const labels = {
     border-radius: .375rem;
   }
 
-  .languages [aria-current="page"] {
+  .site-header [aria-current="page"] {
     background: var(--mist);
     color: var(--jade-dark);
     font-weight: 600;
   }
 
-  @media (min-width: 40rem) {
+  .languages .language-section {
+    display: none;
+  }
+
+  /* Keep the matching fragment available even when scripting is disabled. */
+  :global(body:has(#experience:target, #analysis:target)) .language-page {
+    display: none;
+  }
+
+  :global(body:has(#experience:target, #analysis:target)) .language-section {
+    display: inline-flex;
+  }
+
+  @media (min-width: 44rem) {
     .brand-name {
       display: inline;
+    }
+
+    .header-nav {
+      display: flex;
     }
   }
 </style>

@@ -9,7 +9,7 @@
 
 Планируем показать путь от неоднозначного требования до автоматической проверки и разбора её падения. Для демонстрации предусмотрены вымышленная CRM, синтетические звонки и отдельный учебный HTTP API на Rust.
 
-**Статус:** готова статическая основа сайта на Astro с первым экраном на русском и английском. Кейс на сайте, учебный API и автотесты пока в плане. Сайт не опубликован.
+**Статус:** статический сайт на Astro включает главную страницу, кейс о тегах разговора и текстовый разбор на русском и английском. Учебный API, автотесты и запись прогона пока в плане. Сайт не опубликован.
 
 ### Локальная сборка
 
@@ -21,7 +21,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Astro собирает `src/pages/ru/index.astro` и `src/pages/en/index.astro` в `dist/ru/index.html` и `dist/en/index.html`. Откройте [русскую версию](http://127.0.0.1:4321/ru/) и [английскую версию](http://127.0.0.1:4321/en/) и проверьте переход между ними. В Windows PowerShell вместо `npm` можно использовать `npm.cmd`.
+Astro собирает пять статических страниц в `dist/`: [выбор языка](http://127.0.0.1:4321/), главные [RU](http://127.0.0.1:4321/ru/) и [EN](http://127.0.0.1:4321/en/), кейс [RU](http://127.0.0.1:4321/ru/case/) и [EN](http://127.0.0.1:4321/en/case/). Чтобы проверить прямой переход к выводу, откройте [разбор](http://127.0.0.1:4321/ru/case/#analysis), обновите страницу и переключите язык. В Windows PowerShell вместо `npm` можно использовать `npm.cmd`.
 
 | Что посмотреть | Документ |
 |---|---|
@@ -39,7 +39,7 @@ A bilingual QA automation portfolio. The main case starts with a question: **a c
 
 The planned walkthrough covers requirements, risk-based test design, a Playwright check and failure analysis. It will use synthetic data and a fictional CRM. The proposed stack is Astro, TypeScript, Playwright and a Rust API built with Axum. GitHub Actions will run the checks; GitHub Pages will serve the static site and selected evidence from completed runs.
 
-**Status:** the static Astro foundation has a first screen in Russian and English. The site case study, demo API, and automated tests are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
+**Status:** the static Astro site includes a home page, the call tags case study, and its written analysis in Russian and English. The demo API, automated tests, and recorded run are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
 
 ### Local build
 
@@ -51,4 +51,4 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Astro builds `src/pages/ru/index.astro` and `src/pages/en/index.astro` into `dist/ru/index.html` and `dist/en/index.html`. Open the [Russian page](http://127.0.0.1:4321/ru/) and the [English page](http://127.0.0.1:4321/en/) and check the links between them. In Windows PowerShell, you can use `npm.cmd` in place of `npm`.
+Astro builds five static pages in `dist/`: the [language picker](http://127.0.0.1:4321/), the [Russian](http://127.0.0.1:4321/ru/) and [English](http://127.0.0.1:4321/en/) home pages, and the [Russian](http://127.0.0.1:4321/ru/case/) and [English](http://127.0.0.1:4321/en/case/) case study pages. To check the direct link, open the [analysis](http://127.0.0.1:4321/en/case/#analysis), reload the page, and switch languages. In Windows PowerShell, you can use `npm.cmd` in place of `npm`.

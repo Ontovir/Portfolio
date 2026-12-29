@@ -1,0 +1,218 @@
+---
+import { portfolio, type Locale } from "../i18n/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = portfolio[locale].case;
+const callNumber = `${copy.numberPrefix}1042`;
+---
+
+<section class="case" aria-labelledby="case-title">
+  <div class="frame">
+    <p class="kicker">{copy.scenario} <span>· {copy.call} {callNumber}</span></p>
+    <h1 id="case-title">{copy.title}</h1>
+    <p class="case-intro">{copy.intro}</p>
+
+    <div class="comparison">
+      <article class="call-card">
+        <h2 class="call-title">{copy.analytics} <span>{callNumber}</span></h2>
+        <ul class="tags" role="list">
+          {copy.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </article>
+      <article class="call-card">
+        <h2 class="call-title">CRM <span>{callNumber}</span></h2>
+        <p class="empty-tags">{copy.noTags}</p>
+      </article>
+    </div>
+
+    <div class="case-prompt">
+      <p>{copy.question}</p>
+      <a href="#analysis">{copy.analysisLink} <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="analysis" class="frame analysis" aria-labelledby="analysis-title" tabindex="-1">
+  <div class="reading">
+    <h2 id="analysis-title">{copy.analysisTitle}</h2>
+    <p class="lead">{copy.conclusion}</p>
+    <h3>{copy.workTitle}</h3>
+    {copy.work.map((paragraph) => <p>{paragraph}</p>)}
+    <p class="note">{copy.recordingNote}</p>
+  </div>
+</section>
+
+<style>
+  h1, h2, h3, p {
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    line-height: 1.12;
+  }
+
+  h1, .analysis h2 {
+    font-size: clamp(1.75rem, 3.1vw, 2.625rem);
+    font-weight: 700;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin-block-start: .5rem;
+  }
+
+  .case {
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+    border-block-end: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .kicker {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    color: var(--jade);
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .kicker span {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    text-transform: none;
+  }
+
+  .case-intro {
+    max-inline-size: 68ch;
+    margin: .75rem auto 1.5rem;
+    color: var(--muted);
+  }
+
+  .comparison {
+    display: grid;
+    gap: .75rem;
+  }
+
+  .call-card {
+    display: grid;
+    align-content: start;
+    gap: .875rem;
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--paper);
+  }
+
+  .call-title, h3 {
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  .call-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .375rem .75rem;
+  }
+
+  .call-title span {
+    color: var(--muted);
+    font-size: .9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li, .empty-tags {
+    padding: .375rem .625rem;
+    border-radius: .375rem;
+    font-size: 1rem;
+  }
+
+  .tags li {
+    background: var(--mist);
+    color: var(--jade-dark);
+    font-weight: 600;
+  }
+
+  .empty-tags {
+    justify-self: start;
+    border: 1px dashed var(--quiet-border);
+    color: var(--muted);
+  }
+
+  .case-prompt {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin-block-start: 1rem;
+    padding: .75rem 1rem;
+    border-block-start: 3px solid var(--jade);
+    background: var(--mist);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .analysis {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .reading {
+    max-inline-size: 68ch;
+    margin-inline: auto;
+  }
+
+  .lead {
+    margin-block: .75rem 1.5rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+
+  h3 + p, p + p {
+    margin-block-start: .75rem;
+  }
+
+  .note {
+    margin-block-start: 1.5rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--jade);
+    border-radius: .375rem;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 44rem) {
+    .case-intro {
+      text-align: center;
+    }
+
+    .comparison {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>
