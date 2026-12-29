@@ -9,7 +9,7 @@
 
 Планируем показать путь от неоднозначного требования до автоматической проверки и разбора её падения. Для демонстрации предусмотрены вымышленная CRM, синтетические звонки и отдельный учебный HTTP API на Rust.
 
-**Статус: проектирование.** В репозитории пока только проектная документация. Сайт, API, автотесты и публикация пока не реализованы. Команд запуска и результатов прогонов ещё нет.
+**Статус: проектирование.** На GitHub доступна проектная документация. Сайт, API и автотесты ещё не реализованы; сайт на GitHub Pages не опубликован. Команд запуска и результатов прогонов пока нет.
 
 | Что посмотреть | Документ |
 |---|---|
@@ -27,4 +27,4 @@ A bilingual QA automation portfolio in the design phase. The main case starts wi
 
 The planned walkthrough covers requirements, risk-based test design, a Playwright check and failure analysis. It will use synthetic data and a fictional CRM. The proposed stack is Astro, TypeScript, Playwright and a Rust API built with Axum. GitHub Actions will run the checks; GitHub Pages will serve the static site and selected evidence from completed runs.
 
-This repository currently contains design documents only. There is no runnable application, test suite or live deployment yet. The [case brief](docs/product/CASE.md) is in Russian.
+The design documents are available on GitHub. The site, API and automated tests are still planned, and the site is not deployed to GitHub Pages. There are no run commands or test results yet. The [case brief](docs/product/CASE.md) is in Russian.
