@@ -1,0 +1,45 @@
+# Local working materials
+/internal/
+/.private/
+/AGENTS.md
+/.opencode/
+/docs/project/ROADMAP.md
+/docs/project/FIRST_RELEASE.md
+/docs/project/DEMO.md
+/docs/project/REVIEW.md
+/docs/deployment/GIT.md
+
+# Local configuration, credentials and key material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+opencode.json
+opencode.jsonc
+
+# Generated files and local tools
+node_modules/
+dist/
+.astro/
+target/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+artifacts/
+*.har
+*.zip
+*.log
+*.tsbuildinfo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
