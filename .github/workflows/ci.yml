@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - CI_Setup
+      - CI_Test
 
 permissions: {}
 
