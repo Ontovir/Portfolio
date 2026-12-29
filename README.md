@@ -7,9 +7,9 @@
 
 Проект двуязычного портфолио QA Automation Engineer. Центральный вопрос: **в речевой аналитике есть теги разговора, а в CRM их нет. Достаточно ли этого, чтобы завести дефект?**
 
-Планируем показать путь от неоднозначного требования через тест-дизайн на основе рисков до проверки на Playwright и разбора её падения. Для демонстрации предусмотрены вымышленная CRM, синтетические звонки и учебный HTTP API на Rust с Axum. Проверки планируем запускать в GitHub Actions, а статический сайт и отобранные материалы учебного прогона — разместить на GitHub Pages.
+Планируем показать путь от неоднозначного требования через тест-дизайн на основе рисков до проверки на Playwright и разбора её падения. Для демонстрации предусмотрены вымышленная CRM, синтетические звонки и учебный HTTP API на Rust с Axum. Статический сайт и отобранные материалы учебного прогона планируем разместить на GitHub Pages.
 
-**Статус:** локально доступен статический сайт на Astro: выбор языка, главные страницы и страницы кейса о тегах разговора с текстовым разбором в обеих локалях. Есть локальные UI-тесты Playwright. Учебный API, запись прогона и CI пока в плане. Сайт не опубликован.
+**Статус:** локально доступен статический сайт на Astro: выбор языка, главные страницы и страницы кейса о тегах разговора с текстовым разбором в обеих локалях. Три UI-теста Playwright прошли локально и в пробном запуске GitHub Actions. Учебный API и запись прогона пока в плане. Сайт не опубликован.
 
 ### Локальная сборка
 
@@ -40,6 +40,12 @@ npm exec -- playwright install chromium
 
 Запустите `npm test` из корня проекта. Playwright соберёт сайт, запустит Astro Preview на `127.0.0.1:4325` и остановит его после прогона. Настройки находятся в `playwright.config.ts`. Все три теста прошли локально в Chromium на Node.js 24.24.0 и npm 11.21.3.
 
+### Проверка в GitHub Actions
+
+[Workflow](.github/workflows/ci.yml) запускается только при `push` в пробную ветку `CI_Setup`. На Ubuntu 24.04 он использует Node.js 24.24.0 и npm 11.21.3, устанавливает зависимости через `npm ci` и запускает `npm test -- --workers=1 --forbid-only`. Playwright собирает Astro и проверяет готовый сайт в Chromium. Затем workflow сверяет список файлов в `dist/`.
+
+В [пробном запуске для `ef0578d`](https://github.com/Ontovir/QA_TS_Portfolio/actions/runs/52611105069) прошли все три теста (`3 passed`) и сверка десяти файлов в `dist/`. Задание `release-dry-run` только записало результат в журнал.
+
 | Что посмотреть | Документ |
 |---|---|
 | Зачем нужен сайт и как будем оценивать результат | [Цели и границы](docs/project/VISION.md) |
@@ -54,9 +60,9 @@ npm exec -- playwright install chromium
 
 A bilingual QA automation portfolio. The main case starts with a question: **a call has tags in speech analytics but none in the CRM. Is that enough to report a bug?**
 
-The planned walkthrough goes from an ambiguous requirement through risk-based test design to a Playwright check and failure analysis. It will use synthetic calls, a fictional CRM, and a demo HTTP API built with Rust and Axum. The plan is to run checks in GitHub Actions and host the static site and selected evidence from the demo run on GitHub Pages.
+The planned walkthrough goes from an ambiguous requirement through risk-based test design to a Playwright check and failure analysis. It will use synthetic calls, a fictional CRM, and a demo HTTP API built with Rust and Axum. The plan is to host the static site and selected evidence from the demo run on GitHub Pages.
 
-**Status:** the static Astro site is available locally. It has a language picker, two home pages, and two versions of the call tags case study with written analysis, one in Russian and one in English. Playwright UI tests run locally. The demo API, recorded run, and CI are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
+**Status:** the static Astro site is available locally. It has a language picker, two home pages, and two versions of the call tags case study with written analysis, one in Russian and one in English. Three Playwright UI tests passed locally and in a trial GitHub Actions run. The demo API and recorded run are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
 
 ### Local build
 
@@ -86,3 +92,9 @@ The [Playwright suite](tests/portfolio/call-tags-case.spec.ts) contains three UI
 - Following “Разобрать случай с тегами” from `/ru/` opens the case study and shows the heading “Куда пропали теги разговора?”.
 
 Run `npm test` from the project root. Playwright builds the site, starts Astro Preview on `127.0.0.1:4325`, and stops it after the run. The settings are in `playwright.config.ts`. All three tests passed locally in Chromium with Node.js 24.24.0 and npm 11.21.3.
+
+### GitHub Actions checks
+
+The [workflow](.github/workflows/ci.yml) runs only on pushes to the `CI_Setup` trial branch. It uses Node.js 24.24.0 and npm 11.21.3 on Ubuntu 24.04, installs dependencies with `npm ci`, and runs `npm test -- --workers=1 --forbid-only`. Playwright builds the Astro site and tests it in Chromium. The workflow then checks the file list in `dist/`.
+
+The [trial run for `ef0578d`](https://github.com/Ontovir/QA_TS_Portfolio/actions/runs/52611105069) reported `3 passed` and verified the ten expected files in `dist/`. The `release-dry-run` job only logged the result.
