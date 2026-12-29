@@ -1,0 +1,81 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches:
+      - CI_Setup
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Build and test the portfolio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+
+      - name: Check tool versions
+        run: |
+          node --version
+          npm_version="$(npm --version)"
+          echo "npm $npm_version"
+          if [[ "$npm_version" != "11.21.3" ]]; then
+            echo "Expected npm 11.21.3, got $npm_version" >&2
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium and its system dependencies
+        run: npm exec -- playwright install --with-deps chromium
+
+      - name: Build the site and run the Chromium tests
+        run: npm test -- --workers=1 --forbid-only
+
+      - name: Check the contents of dist
+        run: |
+          expected="$RUNNER_TEMP/expected-dist.txt"
+          actual="$RUNNER_TEMP/actual-dist.txt"
+
+          cat > "$expected" <<'EOF'
+          f en/case/index.html
+          f en/index.html
+          f fonts/OFL.txt
+          f fonts/ibm-plex-sans-cyrillic.woff2
+          f fonts/ibm-plex-sans-latin.woff2
+          f index.html
+          f ru/case/index.html
+          f ru/index.html
+          f watermelon.ico
+          f watermelon.svg
+          EOF
+
+          # Include dotfiles and link entries; only regular files are expected.
+          find dist -mindepth 1 ! -type d -printf '%y %P\n' | LC_ALL=C sort > "$actual"
+          diff -u "$expected" "$actual"
+          cat "$actual"
+
+  release-dry-run:
+    name: Check release readiness (no deployment)
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Confirm verification succeeded
+        run: echo "Verification passed. Nothing was deployed."

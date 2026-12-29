@@ -9,7 +9,7 @@
 
 Планируем показать путь от неоднозначного требования через тест-дизайн на основе рисков до проверки на Playwright и разбора её падения. Для демонстрации предусмотрены вымышленная CRM, синтетические звонки и учебный HTTP API на Rust с Axum. Проверки планируем запускать в GitHub Actions, а статический сайт и отобранные материалы учебного прогона — разместить на GitHub Pages.
 
-**Статус:** локально доступен статический сайт на Astro: выбор языка, главные страницы и страницы кейса о тегах разговора с текстовым разбором в обеих локалях. Добавлен первый UI-тест для Chromium. Учебный API, запись прогона и CI пока в плане. Сайт не опубликован.
+**Статус:** локально доступен статический сайт на Astro: выбор языка, главные страницы и страницы кейса о тегах разговора с текстовым разбором в обеих локалях. Есть локальные UI-тесты Playwright. Учебный API, запись прогона и CI пока в плане. Сайт не опубликован.
 
 ### Локальная сборка
 
@@ -33,7 +33,12 @@ Astro собирает пять статических страниц в `dist/`
 npm exec -- playwright install chromium
 ```
 
-[Первый тест](tests/portfolio/call-tags-case.spec.ts) открывает `/ru/`, переходит по ссылке «Разобрать случай с тегами» и проверяет, что виден заголовок «Куда пропали теги разговора?». Для запуска выполните `npm test` из корня проекта. Playwright соберёт сайт, запустит Astro Preview на `127.0.0.1:4325` и остановит его после прогона. Настройки находятся в `playwright.config.ts`.
+В [наборе Playwright](tests/portfolio/call-tags-case.spec.ts) три UI-теста:
+
+- Выбор «Русский» и «English» на `/` проверяется отдельно для каждого языка: открывается соответствующая главная (`/ru/` или `/en/`), и на ней видна ссылка на кейс на выбранном языке.
+- Переход с `/ru/` по ссылке «Разобрать случай с тегами» открывает кейс с видимым заголовком «Куда пропали теги разговора?».
+
+Запустите `npm test` из корня проекта. Playwright соберёт сайт, запустит Astro Preview на `127.0.0.1:4325` и остановит его после прогона. Настройки находятся в `playwright.config.ts`. Все три теста прошли локально в Chromium на Node.js 24.24.0 и npm 11.21.3.
 
 | Что посмотреть | Документ |
 |---|---|
@@ -51,7 +56,7 @@ A bilingual QA automation portfolio. The main case starts with a question: **a c
 
 The planned walkthrough goes from an ambiguous requirement through risk-based test design to a Playwright check and failure analysis. It will use synthetic calls, a fictional CRM, and a demo HTTP API built with Rust and Axum. The plan is to run checks in GitHub Actions and host the static site and selected evidence from the demo run on GitHub Pages.
 
-**Status:** the static Astro site is available locally. It has a language picker, two home pages, and two versions of the call tags case study with written analysis, one in Russian and one in English. The first UI test is available for Chromium. The demo API, recorded run, and CI are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
+**Status:** the static Astro site is available locally. It has a language picker, two home pages, and two versions of the call tags case study with written analysis, one in Russian and one in English. Playwright UI tests run locally. The demo API, recorded run, and CI are planned. The site is not deployed. The [case brief](docs/product/CASE.md) is in Russian.
 
 ### Local build
 
@@ -75,4 +80,9 @@ After `npm ci`, install Chromium for Playwright:
 npm exec -- playwright install chromium
 ```
 
-The [first test](tests/portfolio/call-tags-case.spec.ts) opens `/ru/`, follows the link to the case study, and checks that the “Куда пропали теги разговора?” heading is visible. Run `npm test` from the project root. Playwright builds the site, starts Astro Preview on `127.0.0.1:4325`, and stops it after the run. The settings are in `playwright.config.ts`.
+The [Playwright suite](tests/portfolio/call-tags-case.spec.ts) contains three UI tests:
+
+- Separate tests for “Русский” and “English” on `/` check that the correct home page (`/ru/` or `/en/`) opens and shows the case study link in the selected language.
+- Following “Разобрать случай с тегами” from `/ru/` opens the case study and shows the heading “Куда пропали теги разговора?”.
+
+Run `npm test` from the project root. Playwright builds the site, starts Astro Preview on `127.0.0.1:4325`, and stops it after the run. The settings are in `playwright.config.ts`. All three tests passed locally in Chromium with Node.js 24.24.0 and npm 11.21.3.
