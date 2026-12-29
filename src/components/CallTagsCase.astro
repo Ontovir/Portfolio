@@ -20,7 +20,7 @@ const callNumber = `${copy.numberPrefix}1042`;
       <article class="call-card">
         <h2 class="call-title">{copy.analytics} <span>{callNumber}</span></h2>
         <ul class="tags" role="list">
-          {copy.tags.map((tag) => <li>{tag}</li>)}
+          {copy.tags.map(({ label, tone }) => <li data-tone={tone}>{label}</li>)}
         </ul>
       </article>
       <article class="call-card">
@@ -45,6 +45,10 @@ const callNumber = `${copy.numberPrefix}1042`;
     <p class="note">{copy.recordingNote}</p>
   </div>
 </section>
+
+<footer class="frame case-signature">
+  {copy.signature}
+</footer>
 
 <style>
   h1, h2, h3, p {
@@ -155,6 +159,11 @@ const callNumber = `${copy.numberPrefix}1042`;
     font-weight: 600;
   }
 
+  .tags [data-tone="negative"] {
+    background: #f8e7e3;
+    color: #9f3328;
+  }
+
   .empty-tags {
     justify-self: start;
     border: 1px dashed var(--quiet-border);
@@ -203,6 +212,13 @@ const callNumber = `${copy.numberPrefix}1042`;
     background: var(--surface);
     color: var(--muted);
     font-size: 1rem;
+  }
+
+  .case-signature {
+    padding-block-end: 1.25rem;
+    color: var(--muted);
+    font-size: .5625rem;
+    text-align: center;
   }
 
   @media (min-width: 44rem) {

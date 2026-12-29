@@ -23,7 +23,10 @@ const base = import.meta.env.BASE_URL;
   <h1 id="role" lang="en">QA Automation Engineer</h1>
   <p class="stack" lang="en">TypeScript / Playwright</p>
   <p id="experience" class="intro" tabindex="-1">{copy.experience}</p>
-  <a class="primary-action" href={`${base}${locale}/case/`}>{copy.action} <span aria-hidden="true">→</span></a>
+  <div class="actions">
+    <a class="primary-action" href={`${base}${locale}/case/`}>{copy.action} <span aria-hidden="true">→</span></a>
+    <a class="contact-action" href="#contact">{copy.contactAction}</a>
+  </div>
 </section>
 
 <style>
@@ -74,10 +77,16 @@ const base = import.meta.env.BASE_URL;
     color: var(--muted);
   }
 
-  .primary-action {
-    display: inline-block;
-    max-inline-size: 100%;
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem 1rem;
     margin-block-start: 1.5rem;
+  }
+
+  .primary-action {
+    max-inline-size: 100%;
     padding: .625rem 1rem;
     border-radius: .375rem;
     background: var(--jade);
@@ -93,9 +102,24 @@ const base = import.meta.env.BASE_URL;
     text-decoration: underline;
   }
 
+  .contact-action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: .625rem;
+    border-radius: .375rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
   @media (min-width: 59rem) {
     .hero-mark {
       display: grid;
+    }
+
+    .actions {
+      flex-direction: row;
+      justify-content: center;
     }
   }
 </style>

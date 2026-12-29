@@ -14,10 +14,12 @@ export const portfolio = {
     sections: "Разделы",
     caseLink: "Кейс",
     experienceLink: "Опыт",
+    contactTitle: "Связь",
     hero: {
       label: "Портфолио",
       experience: "Тестировал телефонию и речевую аналитику, в том числе интеграцию с CRM. Работал с UI-автотестами и проверками API.",
       action: "Разобрать случай с тегами",
+      contactAction: "Связаться",
     },
     case: {
       title: "Куда пропали теги разговора?",
@@ -26,7 +28,10 @@ export const portfolio = {
       numberPrefix: "№",
       intro: "Руководитель группы решает, нужно ли повторно связаться с клиентом. Звонок один и тот же, но теги, которые видны в аналитике, в карточке CRM не отображаются.",
       analytics: "Речевая аналитика",
-      tags: ["Предложена услуга", "Клиент недоволен"],
+      tags: [
+        { label: "Предложена услуга" },
+        { label: "Клиент недоволен", tone: "negative" },
+      ],
       noTags: "Теги не отображаются",
       question: "Достаточно ли этого, чтобы завести дефект?",
       analysisLink: "Сразу к разбору",
@@ -38,6 +43,7 @@ export const portfolio = {
         "Я зафиксировал вопрос в документации, составил новый тест-план интеграции и передал его релизной команде. Проверки передачи тегов я вынес в приложение к тест-плану. В приложении было описано, когда включать этот блок в релизный прогон в зависимости от решения команды.",
       ],
       recordingNote: "Запись учебного прогона ещё не опубликована. Текстовый разбор доступен.",
+      signature: "Арбузный Геофронт © 2026",
     },
   },
   en: {
@@ -48,10 +54,12 @@ export const portfolio = {
     sections: "Sections",
     caseLink: "Case study",
     experienceLink: "Experience",
+    contactTitle: "Contact",
     hero: {
       label: "Portfolio",
       experience: "I tested telephony and speech analytics, including CRM integration. I worked with automated UI tests and API checks.",
       action: "Explore the missing tags case",
+      contactAction: "Get in touch",
     },
     case: {
       title: "Where did the call tags go?",
@@ -60,7 +68,10 @@ export const portfolio = {
       numberPrefix: "#",
       intro: "A team lead is deciding whether to follow up with a customer. Both records are for the same call, but the tags visible in speech analytics do not appear in the CRM record.",
       analytics: "Speech analytics",
-      tags: ["Service offered", "Customer dissatisfied"],
+      tags: [
+        { label: "Service offered" },
+        { label: "Customer dissatisfied", tone: "negative" },
+      ],
       noTags: "No tags are displayed",
       question: "Is this enough to report a bug?",
       analysisLink: "Jump to the analysis",
@@ -72,6 +83,7 @@ export const portfolio = {
         "I documented the question, wrote a new integration test plan and handed it over to the release team. I put the tag delivery checks in an appendix to the test plan. The appendix explained when to include these checks in the release test run, depending on the team's decision.",
       ],
       recordingNote: "The recorded demo run hasn’t been published yet. You can still read the analysis.",
+      signature: "Watermelon Geofront © 2026",
     },
   },
 };

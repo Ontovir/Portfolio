@@ -41,6 +41,7 @@ const description = isCase ? labels.case.intro : labels.hero.experience;
         <nav class="header-nav" aria-label={labels.sections}>
           <a href={caseUrl} aria-current={isCase ? "page" : undefined}>{labels.caseLink}</a>
           <a href={isCase ? `${home}#experience` : "#experience"}>{labels.experienceLink}</a>
+          <a href={isCase ? `${home}#contact` : "#contact"}>{labels.contactTitle}</a>
         </nav>
         <nav class="languages" aria-label={labels.languages}>
           {languages.map(({ code, label }) =>
@@ -50,6 +51,9 @@ const description = isCase ? labels.case.intro : labels.hero.experience;
               <>
                 <a class="language-page" href={alternateUrl} hreflang={code} lang={code}>{label}</a>
                 <a class="language-section" href={`${alternateUrl}#${section}`} hreflang={code} lang={code}>{label}</a>
+                {!isCase && (
+                  <a class="language-contact" href={`${alternateUrl}#contact`} hreflang={code} lang={code}>{label}</a>
+                )}
               </>
             )
           )}
@@ -129,16 +133,17 @@ const description = isCase ? labels.case.intro : labels.hero.experience;
     font-weight: 600;
   }
 
-  .languages .language-section {
+  .languages .language-section, .languages .language-contact {
     display: none;
   }
 
   /* Keep the matching fragment available even when scripting is disabled. */
-  :global(body:has(#experience:target, #analysis:target)) .language-page {
+  :global(body:has(#experience:target, #analysis:target, #contact:target)) .language-page {
     display: none;
   }
 
-  :global(body:has(#experience:target, #analysis:target)) .language-section {
+  :global(body:has(#experience:target, #analysis:target)) .language-section,
+  :global(body:has(#contact:target)) .language-contact {
     display: inline-flex;
   }
 

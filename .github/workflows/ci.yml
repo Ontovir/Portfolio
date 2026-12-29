@@ -4,8 +4,13 @@ on:
   push:
     branches:
       - CI_Setup
+  workflow_dispatch:
 
 permissions: {}
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && 'portfolio-pages' || github.run_id }}
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -14,10 +19,13 @@ defaults:
 jobs:
   verify:
     name: Build and test the portfolio
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
+    env:
+      PAGES_BASE: /Portfolio/
     steps:
       - name: Check out the commit
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -49,6 +57,10 @@ jobs:
       - name: Build the site and run the Chromium tests
         run: npm test -- --workers=1 --forbid-only
 
+      - name: Build the release under the Pages prefix
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run build -- --site https://ontovir.github.io --base "$PAGES_BASE"
+
       - name: Check the contents of dist
         run: |
           expected="$RUNNER_TEMP/expected-dist.txt"
@@ -72,10 +84,72 @@ jobs:
           diff -u "$expected" "$actual"
           cat "$actual"
 
+      - name: Check the release routes and assets
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          for page in dist/index.html dist/{ru,en}/index.html dist/{ru,en}/case/index.html; do
+            grep -Fq "${PAGES_BASE}watermelon.ico" "$page"
+            grep -Fq "${PAGES_BASE}fonts/ibm-plex-sans-cyrillic.woff2" "$page"
+            grep -Fq "${PAGES_BASE}fonts/ibm-plex-sans-latin.woff2" "$page"
+          done
+
+          preview_log="$RUNNER_TEMP/portfolio-preview.log"
+          node node_modules/astro/bin/astro.mjs preview --host 127.0.0.1 --port 4325 \
+            --base "$PAGES_BASE" > "$preview_log" 2>&1 &
+          preview_pid=$!
+          trap 'status=$?; kill "$preview_pid" 2>/dev/null || true; if [[ "$status" != 0 ]]; then cat "$preview_log"; fi' EXIT
+
+          url="http://127.0.0.1:4325$PAGES_BASE"
+          curl --fail --silent --show-error --retry 10 --retry-connrefused \
+            --retry-delay 1 --max-time 5 --output /dev/null "$url"
+
+          for path in '' ru/ en/ ru/case/ en/case/ watermelon.ico watermelon.svg \
+            fonts/ibm-plex-sans-cyrillic.woff2 fonts/ibm-plex-sans-latin.woff2 fonts/OFL.txt; do
+            status="$(curl --fail --silent --show-error --max-time 5 \
+              --output /dev/null --write-out '%{http_code}' "$url$path")"
+            echo "HTTP $status $PAGES_BASE$path"
+            [[ "$status" == 200 ]]
+          done
+
+      - name: Upload the checked dist for Pages
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
   release-dry-run:
     name: Check release readiness (no deployment)
+    if: github.event_name == 'push'
     needs: verify
     runs-on: ubuntu-24.04
     steps:
       - name: Confirm verification succeeded
         run: echo "Verification passed. Nothing was deployed."
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check that the release is still the head of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_sha="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
+          if [[ "$current_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::main changed since this release started. Run the workflow for the current commit."
+            exit 1
+          fi
+
+      - name: Deploy the checked artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
